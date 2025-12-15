@@ -27,8 +27,18 @@ class Periodo(models.Model):
         return self.nome
     
     class Meta:
-        verbos_name = "Período"
-        verbos_name_plural = "Períodos"
+        verbose_name = "Período"
+        verbose_name_plural = "Períodos"
+        
+class tipoAvaliacao(models.Model):
+    nome = models.CharField(max_length= 100, verbose_name= "Nome do Tipo")
+    
+    def __str__(self):
+        return self.nome
+    
+    class Meta:
+        verbose_name = "Tipo"
+        verbose_name_plural = "Tipos"
         
 class Turma(models.Model):
     nome = models.CharField(max_length= 100, verbose_name= "Nome da Turma")
@@ -40,11 +50,22 @@ class Turma(models.Model):
     class Meta:
         verbose_name = "Turma"
         verbose_name_plural = "Turmas"
-        
+ 
+class UF(models.Model):
+    nome = models.CharField(max_length= 2, verbose_name= "Uf do Estado")
+
+    def __str__(self):
+        return self.nome
+    
+    class Meta:
+        verbose_name = "UF"
+        verbose_name_plural = "UFs"
+
+      
 class Cidade(models.Model):
     nome = models.CharField(max_length= 100, verbose_name= "Nome da Cidade")
-    uf = models.CharField(max_length= 2, verbose_name= "Uf do Estado")
-    
+    uf = models.ForeignKey(UF, verbose_name= "UF", on_delete=models.CASCADE)
+        
     def __str__(self):
         return f"{self.nome}, {self.uf}"
     
@@ -52,17 +73,6 @@ class Cidade(models.Model):
         verbose_name = "Cidade"
         verbose_name_plural = "Cidades"
         
-class Disciplina(models.Model):
-    nome = models.CharField(max_length= 100, verbose_name= "Nome da Disciplina")
-    areaSaber = models.ForeignKey(areaSaber, verbose_name= "Área do Saber", on_delete=models.CASCADE)
-    
-    def __str__(self):
-        return self.nome
-    
-    class Meta:
-        verbose_name = "Disciplina"
-        verbose_name_plural = "Disciplinas"
-
         
 class Instituicao(models.Model):
     nome = models.CharField(max_length= 100, verbose_name= "Nome da Instituição")
@@ -77,7 +87,6 @@ class Instituicao(models.Model):
         verbose_name = "Instituição"
         verbose_name_plural = "Instituições"
 
-
 class Pessoa(models.Model):
     nome = models.CharField(max_length= 100, verbose_name= 'Nome do Aluno')
     nome_pai = models.CharField(max_length= 100, verbose_name= 'Nome do Pai')
@@ -86,7 +95,7 @@ class Pessoa(models.Model):
     data_nasc = models.DateField(verbose_name= 'Data de Nascimento')
     email = models.CharField(max_length= 100, verbose_name= 'E-mail')
     cidade = models.ForeignKey(Cidade, on_delete= models.CASCADE, verbose_name= 'Cidade')
-    ocupacao = models.ForeignKey(ocupacao, on_delete= models.CASCADE, verbose_name= 'Ocupação')
+    ocupacao = models.ForeignKey(Ocupacao, on_delete= models.CASCADE, verbose_name= 'Ocupação')
     
     def __str__(self):
         return f"{self.nome}, {self.cpf}"
@@ -96,23 +105,65 @@ class Pessoa(models.Model):
         verbose_name_plural = "Pessoas"
 
 class Curso(models.Model):
-    nome = models.CharField(max_length= 100, verbose_name= 'Nome do Curso')
-    carga_horaria_total = models.IntegerField(verbose_name= "Carga Horária Total")
-    duracao_meses = models.IntegerField(verbose_name= "Duração")
-    areaSaber = models.ForeignKey(areaSaber, verbose_name= "Área do Saber", on_delete=models.CASCADE)
-    instituicao = models.ForeignKey(Instituicao, verbose_name= "Instituição", on_delete=models.CASCADE)
-    
+    nome = models.CharField(max_length=100, verbose_name='Nome do Curso')
+    carga_horaria_total = models.IntegerField(verbose_name="Carga Horária Total")
+    duracao_meses = models.IntegerField(verbose_name="Duração")
+    areaSaber = models.ForeignKey(areaSaber, on_delete=models.CASCADE)
+    instituicao = models.ForeignKey(Instituicao, on_delete=models.CASCADE)
+
     def __str__(self):
         return f"{self.nome}, {self.instituicao}"
+
     
     class Meta:
         verbose_name = "Curso"
         verbose_name_plural = "Cursos"
         
+class Aluno(models.Model):
+    nome = models.CharField(max_length= 100, verbose_name= "Nome da Turma")
+    numeroMatricula = models.CharField(verbose_name = "Número de Matrícula", max_length=8)
+    turma = models.ForeignKey(Turma, verbose_name= "Turma", on_delete=models.CASCADE)
+    curso = models.ForeignKey(Curso, verbose_name= "Curso", on_delete=models.CASCADE)
+    instituicao = models.ForeignKey(Instituicao, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.aluno}, {self.numeroMatricula}"
+    
+    class Meta:
+        verbose_name = "Aluno"
+        verbose_name_plural = "Alunos"
+        
+class Disciplina(models.Model):
+    nome = models.CharField(max_length= 100, verbose_name= "Nome da Disciplina")
+    areaSaber = models.ForeignKey(areaSaber, verbose_name= "Área do Saber", on_delete=models.CASCADE)
+    curso = models.ForeignKey(Curso, verbose_name = "Curso", on_delete = models.CASCADE)
+    
+    def __str__(self):
+        return self.nome
+    
+    class Meta:
+        verbose_name = "Disciplina"
+        verbose_name_plural = "Disciplinas"
+        
+class Ocorrencia(models.Model):
+    descricao = models.CharField(verbose_name= "Descrição", max_length=100)
+    data = models.DateField(verbose_name= "Data da Ocorrência")
+    curso = models.ForeignKey(Curso, verbose_name= "Curso", on_delete=models.CASCADE)
+    disciplina = models.ForeignKey(Disciplina, verbose_name= "Disciplina", on_delete=models.CASCADE)
+    pessoa = models.ForeignKey(Pessoa, verbose_name= "Pessoa", on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.pessoa}, {self.disciplina}"
+    
+    class Meta:
+        verbose_name = "Ocorrência"
+        verbose_name_plural = "Ocorrências"
+        
 class Avaliacao(models.Model):
     descricao = models.CharField(verbose_name= "Descrição", max_length=100)
     curso = models.ForeignKey(Curso, verbose_name= "Curso", on_delete=models.CASCADE)
     disciplina = models.ForeignKey(Disciplina, verbose_name= "Disciplina", on_delete=models.CASCADE)
+    avaliacaoTipo = models.ForeignKey(tipoAvaliacao ,verbose_name= "Tipo de Avaliação", on_delete=models.CASCADE)
     
     def __str__(self):
         return f"{self.curso}, {self.disciplina}"
