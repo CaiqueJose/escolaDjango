@@ -1,9 +1,8 @@
 from django.contrib import admin
 from .models import *
     
-class CursoAreaInline(admin.TabularInline):
+class CursoInline(admin.TabularInline):
     model = Curso
-    fk_name = 'areaSaber'
     extra = 1
 
 class DisciplinaInline(admin.TabularInline):
@@ -12,16 +11,6 @@ class DisciplinaInline(admin.TabularInline):
     
 class CidadeInline(admin.TabularInline):
     model = Cidade
-    extra = 1
-
-class CursoInstituicaoInline(admin.TabularInline):
-    model = Curso
-    fk_name = 'instituicao'
-    extra = 1
-
-class CursoOcorrenciaInline(admin.TabularInline):
-    model = Curso
-    fk_name = 'ocorrencia'
     extra = 1
 
 class AvaliacaoInline(admin.TabularInline):
@@ -53,7 +42,7 @@ class OcupacaoAdmin(admin.ModelAdmin):
 class InstituicaoAdmin(admin.ModelAdmin):
     list_display = ('nome',)
     search_fields = ('nome',)
-    inlines = [CursoInstituicaoInline]
+    inlines = [CursoInline]
 
 class CursoAdmin(admin.ModelAdmin):
     list_display = ('nome',)
@@ -63,14 +52,14 @@ class CursoAdmin(admin.ModelAdmin):
 class AreaSaberAdmin(admin.ModelAdmin):
     list_display = ('nome',)
     search_fields = ('nome',)
-    inlines = [CursoAreaInline]
+    inlines = [CursoInline]
     
 class DisciplinaAdmin(admin.ModelAdmin):
     list_display =("nome",)
     search_fields = ("nome",)
     inlines = [AvaliacaoInline]
     
-class TurmaAdmin(admin.ModelsAdmin):
+class TurmaAdmin(admin.ModelAdmin):
     list_display =("nome",)
     search_fields = ("nome",)
     inlines = [AlunoInline]
