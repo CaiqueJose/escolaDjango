@@ -1,3 +1,4 @@
+from app.views import DeleteCursoView
 from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
@@ -15,5 +16,5 @@ urlpatterns = [
     path('matriculas/', MatriculasView.as_view(), name = "matriculas"),
     path('frequencias/', FrequenciasView.as_view(), name = "frequencias"),
     path('ocorrencias/', OcorrenciasView.as_view(), name = "ocorrencias"),
-
+    path('delete/<int:id>/', DeleteCursoView.as_view(), name = "delete")
 ]

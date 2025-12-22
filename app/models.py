@@ -120,14 +120,14 @@ class Curso(models.Model):
         verbose_name_plural = "Cursos"
         
 class Aluno(models.Model):
-    nome = models.CharField(max_length= 100, verbose_name= "Nome da Turma")
+    nome = models.CharField(max_length= 100, verbose_name= "Nome do Aluno")
     numeroMatricula = models.CharField(verbose_name = "Número de Matrícula", max_length=8)
     turma = models.ForeignKey(Turma, verbose_name= "Turma", on_delete=models.CASCADE)
     curso = models.ForeignKey(Curso, verbose_name= "Curso", on_delete=models.CASCADE)
     instituicao = models.ForeignKey(Instituicao, on_delete=models.CASCADE)
 
     def __str__(self):
-        return f"{self.aluno}, {self.numeroMatricula}"
+        return f"{self.nome}, {self.numeroMatricula}"
     
     class Meta:
         verbose_name = "Aluno"

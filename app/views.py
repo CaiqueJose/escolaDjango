@@ -48,3 +48,11 @@ class OcorrenciasView(View):
     def get(self, request, *args, **kwargs):
         ocorrencias = Ocorrencia.objects.all()
         return render(request, "ocorrencias.html", {"ocorrencias": ocorrencias})
+
+class DeleteCursoView(View):
+    def get(self, request, id, *args, **kwargs):
+        curso = Curso.objects.get(id=id)
+        curso.delete()
+        messages.success(request, 'Curso excluído com sucesso!') # Success message
+        return redirect(request.META.get('HTTP_REFERER', 'index')) 
+        
