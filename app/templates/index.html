@@ -3,33 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,
-initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página Inicial</title>
-    <!-- Incluindo Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.
-min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
         @keyframes gridMove {
-            0% {
-                background-position: 0 0;
-            }
-
-            100% {
-                background-position: 50px 50px;
-            }
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
         }
 
         @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 0.05;
-            }
-
-            50% {
-                opacity: 0.15;
-            }
+            0%, 100% { opacity: 0.05; }
+            50% { opacity: 0.15; }
         }
 
         body {
@@ -44,10 +29,8 @@ min.css">
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background-image: linear-gradient(rgba(0, 122, 204, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 122, 204, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
             animation: gridMove 20s linear infinite;
@@ -57,10 +40,8 @@ min.css">
         body::after {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background-image: radial-gradient(circle at 20% 30%, rgba(0, 122, 204, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(156, 39, 176, 0.1) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(76, 175, 80, 0.05) 0%, transparent 50%);
             animation: pulse 8s ease-in-out infinite;
             z-index: 0;
@@ -88,8 +69,7 @@ min.css">
             color: #e0e0e0 !important;
         }
 
-        h1,
-        h2 {
+        h1, h2 {
             color: #e0e0e0;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
@@ -113,16 +93,85 @@ min.css">
         .table tbody tr:hover {
             background: rgba(0, 122, 204, 0.1);
         }
+
+        .btn-section {
+            min-width: 140px;
+            margin: 8px;
+            padding: 12px 20px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background: #2d2d30;
+            color: #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-body .form-control {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            border: 2px solid #007acc;
+            border-radius: 6px;
+            padding: 10px 14px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .modal-body .form-control:focus {
+            border-color: #9c27b0;
+            box-shadow: 0 0 0 0.2rem rgba(156, 39, 176, 0.25);
+            outline: none;
+        }
+
+        .modal-body select.form-control {
+            border: 2px solid #007acc;
+        }
+
+        .modal-body select.form-control:focus {
+            border-color: #9c27b0;
+            box-shadow: 0 0 0 0.2rem rgba(156, 39, 176, 0.25);
+        }
+
+        .modal-body label {
+            color: #cccccc;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .close {
+            color: #e0e0e0;
+        }
+
+        .section-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
     </style>
 </head>
 
 <body>
-
     <nav class="navbar navbar-expand-lg navbar-dark">
         <a class="navbar-brand" href="/">Escola</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle
-navigation">
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
@@ -131,36 +180,36 @@ navigation">
                     <a class="nav-link text-light" href="/">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/pessoas/">Pessoas</a>
+                    <a class="nav-link text-light" href="/pessoas/">Pessoas</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/cursos/">Cursos</a>
+                    <a class="nav-link text-light" href="/cursos/">Cursos</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/instituicoes/">Instituições</a>
+                    <a class="nav-link text-light" href="/instituicoes/">Instituições</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/areas/">Áreas</a>
+                    <a class="nav-link text-light" href="/areas/">Áreas</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/disciplinas/">Disciplinas</a>
+                    <a class="nav-link text-light" href="/disciplinas/">Disciplinas</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/matriculas/">Matrículas</a>
+                    <a class="nav-link text-light" href="/matriculas/">Matrículas</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/frequencias/">Frequências</a>
+                    <a class="nav-link text-light" href="/frequencias/">Frequências</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/ocorrencias/">Ocorrências</a>
+                    <a class="nav-link text-light" href="/ocorrencias/">Ocorrências</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link Text-light" href="/admin/">Administração</a>
-
+                    <a class="nav-link text-light" href="/admin/">Administração</a>
                 </li>
             </ul>
         </div>
     </nav>
+
     <div class="container mt-5">
         <div class="jumbotron text-center">
             <h1 class="display-4">Olá, é bom te ver por aqui</h1>
@@ -168,13 +217,28 @@ navigation">
             <p class="lead">Seja Bem Vindo(A)</p>
         </div>
     </div>
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Acesso Rápido</h2>
+        <div class="section-buttons">
+            <button class="btn btn-primary btn-section" data-toggle="modal" data-target="#modalPessoas">Pessoas</button>
+            <button class="btn btn-success btn-section" data-toggle="modal" data-target="#modalCursos">Cursos</button>
+            <button class="btn btn-info btn-section" data-toggle="modal" data-target="#modalInstituicoes">Instituições</button>
+            <button class="btn btn-warning btn-section" data-toggle="modal" data-target="#modalAreas">Áreas</button>
+            <button class="btn btn-secondary btn-section" data-toggle="modal" data-target="#modalDisciplinas">Disciplinas</button>
+            <button class="btn btn-danger btn-section" data-toggle="modal" data-target="#modalMatriculas">Matrículas</button>
+            <button class="btn btn-dark btn-section" data-toggle="modal" data-target="#modalFrequencias">Frequências</button>
+            <button class="btn btn-light btn-section text-dark" data-toggle="modal" data-target="#modalOcorrencias">Ocorrências</button>
+        </div>
+    </div>
+
     <div class="container mt-5">
         <table class="table bg-white">
             <thead>
                 <tr>
                     <th scope="col">Curso</th>
                     <th scope="col">Carga Horária Total</th>
-                    <th scope="col">Duraçao em Mêses</th>
+                    <th scope="col">Duração em Meses</th>
                     <th scope="col">Áreas do Saber</th>
                     <th scope="col">Instituição</th>
                     <th scope="col">Excluir</th>
@@ -188,24 +252,215 @@ navigation">
                     <td>{{ curso.duracao_meses }}</td>
                     <td>{{ curso.areaSaber }}</td>
                     <td>{{ curso.instituicao }}</td>
-                    <td><a href="delete/{{ curso.id }}" class="btn btn-danger">Excluir</a></td>
-                    {% empty %}
+                    <td>
+                        <button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
+                            data-target="#modalExcluir{{ curso.id }}">
+                            Excluir
+                        </button>
+                    </td>
                 </tr>
+
+                <!-- Modal de Confirmação de Exclusão -->
+                <div class="modal fade" id="modalExcluir{{ curso.id }}" tabindex="-1" role="dialog"
+                    aria-labelledby="modalExcluirLabel{{ curso.id }}" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="modalExcluirLabel{{ curso.id }}">Confirmar Exclusão</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                Tem certeza que deseja excluir o curso <strong>{{ curso.nome }}</strong>?
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                                <a href="/delete/{{ curso.id }}/" class="btn btn-danger">Excluir</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
                 <tr>
-                    <td colspan="9">Nenhum Curso Cadastrado.</td>
+                    <td colspan="6">Nenhum Curso Cadastrado.</td>
                 </tr>
                 {% endfor %}
             </tbody>
-
         </table>
     </div>
 
-    <!-- Incluindo jQuery e Bootstrap JS -->
+    <!-- Modal Pessoas -->
+    <div class="modal fade" id="modalPessoas" tabindex="-1" role="dialog" aria-labelledby="modalPessoasLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalPessoasLabel">Pessoas</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie o cadastro de pessoas do sistema.</p>
+                    <a href="/pessoas/" class="btn btn-primary">Ver Todas as Pessoas</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cursos -->
+    <div class="modal fade" id="modalCursos" tabindex="-1" role="dialog" aria-labelledby="modalCursosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCursosLabel">Cursos</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie os cursos disponíveis.</p>
+                    <a href="/cursos/" class="btn btn-success">Ver Todos os Cursos</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Instituições -->
+    <div class="modal fade" id="modalInstituicoes" tabindex="-1" role="dialog" aria-labelledby="modalInstituicoesLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalInstituicoesLabel">Instituições</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie as instituições de ensino.</p>
+                    <a href="/instituicoes/" class="btn btn-info">Ver Todas as Instituições</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Áreas -->
+    <div class="modal fade" id="modalAreas" tabindex="-1" role="dialog" aria-labelledby="modalAreasLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAreasLabel">Áreas do Saber</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie as áreas do saber.</p>
+                    <a href="/areas/" class="btn btn-warning">Ver Todas as Áreas</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Disciplinas -->
+    <div class="modal fade" id="modalDisciplinas" tabindex="-1" role="dialog" aria-labelledby="modalDisciplinasLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDisciplinasLabel">Disciplinas</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie as disciplinas dos cursos.</p>
+                    <a href="/disciplinas/" class="btn btn-secondary">Ver Todas as Disciplinas</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Matrículas -->
+    <div class="modal fade" id="modalMatriculas" tabindex="-1" role="dialog" aria-labelledby="modalMatriculasLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalMatriculasLabel">Matrículas</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie as matrículas dos alunos.</p>
+                    <a href="/matriculas/" class="btn btn-danger">Ver Todas as Matrículas</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Frequências -->
+    <div class="modal fade" id="modalFrequencias" tabindex="-1" role="dialog" aria-labelledby="modalFrequenciasLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalFrequenciasLabel">Frequências</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie as frequências dos alunos.</p>
+                    <a href="/frequencias/" class="btn btn-dark">Ver Todas as Frequências</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ocorrências -->
+    <div class="modal fade" id="modalOcorrencias" tabindex="-1" role="dialog" aria-labelledby="modalOcorrenciasLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalOcorrenciasLabel">Ocorrências</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Gerencie as ocorrências registradas.</p>
+                    <a href="/ocorrencias/" class="btn btn-light text-dark">Ver Todas as Ocorrências</a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popp
-er.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.mi
-n.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 
 </html>
